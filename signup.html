@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0e0e0e;
+            color: white;
+            padding: 20px;
+        }
+
+        .back-btn {
+            width: 45px;
+            height: 45px;
+            background: #23ff3a;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+            border: none;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 20px;
+            padding-right: 55px;
+            font-size: 16px;
+            border-radius: 35px;
+            border: none;
+            outline: none;
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .eye-icon:hover {
+            opacity: 1;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 18px 0;
+            margin-top: 10px;
+            background: #25ff37;
+            border-radius: 35px;
+            text-align: center;
+            color: black;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            font-size: 15px;
+            color: #ccc;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            background: #3a3a3a;
+            padding: 12px 25px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .google-logo {
+            font-size: 22px;
+            color: #db4437;
+        }
+
+        .facebook-logo {
+            font-size: 22px;
+            color: #1877f2;
+        }
+
+        .signin-text {
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .signin-text a {
+            color: #2bff3b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button type="button" class="back-btn" onclick="window.location.href='index.html'">
+        <img src="back-btn.png" alt="Back" style="width: 20px; height: 20px;">
+    </button>
+
+    <h1>SIGN UP</h1>
+
+    <form id="signup-form">
+
+        <label>Email Address</label>
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Your email address" required>
+        </div>
+
+        <label>Password</label>
+        <div class="input-group">
+            <input type="password" id="password" placeholder="*********" required>
+            <img src="hide.png" class="eye-icon toggle-password" data-input="password">
+        </div>
+
+        <label>Confirm Password</label>
+        <div class="input-group">
+            <input type="password" id="confirmPassword" placeholder="*********" required>
+            <img src="hide.png" class="eye-icon toggle-password" data-input="confirmPassword">
+        </div>
+
+        <button type="submit" class="signup-btn">Sign Up</button>
+
+        <div class="divider">Or Sign Up With</div>
+
+        <div class="social-buttons">
+            <div class="social-btn">
+                <span class="google-logo">G</span> Google
+            </div>
+
+            <div class="social-btn">
+                <span class="facebook-logo">f</span> Facebook
+            </div>
+        </div>
+
+        <p class="signin-text">Already a user <a href="#" id="signin-link">Sign In</a></p>
+
+    </form>
+
+    <script>
+        // Password toggle
+        document.querySelectorAll(".toggle-password").forEach(icon => {
+            icon.addEventListener("click", () => {
+                const inputId = icon.getAttribute("data-input");
+                const input = document.getElementById(inputId);
+
+                if (input.type === "password") {
+                    input.type = "text";
+                    icon.src = "see.png";
+                } else {
+                    input.type = "password";
+                    icon.src = "hide.png";
+                }
+            });
+        });
+
+        // Sign up form
+        document.getElementById("signup-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (!email || !password || !confirmPassword) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("Enter a valid email");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            let exists = users.find(user => user.email === email);
+            if (exists) {
+                alert("Email already registered! Please sign in.");
+                return;
+            }
+
+            users.push({
+                email: email,
+                password: password
+            });
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+            alert("Account created successfully!");
+
+            window.location.href = "signin.html";
+        });
+
+        // Redirect to Sign In
+        document.getElementById("signin-link").addEventListener("click", () => {
+            window.location.href = "signin.html";
+        });
+    </script>
+
+</body>
+</html>

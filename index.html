@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register As</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+        }
+
+        .container {
+            height: 100vh;
+            width: 100%;
+            background-image: url("image(1).jpg"); /* Replace with your image */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.45);
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .title {
+            color: white;
+            font-size: 35px;
+            font-weight: 800;
+            margin-bottom: 190px;
+        }
+
+        .subtitle {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            max-width: 330px;
+            padding: 38px 0;
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="overlay"></div>
+
+        <div class="content">
+            <h1 class="title">REGISTER AS</h1>
+            <p class="subtitle">Choose Your Role To Get Started</p>
+
+            <div class="buttons">
+                <a href="signup.html" class="btn">Gym Enthusiast</a>
+                <a href="signup.html" class="btn">Gym Center</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

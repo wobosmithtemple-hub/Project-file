@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0e0e0e;
+            color: white;
+            padding: 20px;
+        }
+
+        .back-btn {
+            width: 45px;
+            height: 45px;
+            background: #23ff3a;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            cursor: pointer;
+            border: none;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 20px;
+            padding-right: 55px;
+            font-size: 16px;
+            border-radius: 35px;
+            border: none;
+            outline: none;
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+
+        .eye-icon:hover {
+            opacity: 1;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .remember-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #25ff37;
+            cursor: pointer;
+        }
+
+        .remember-row label {
+            font-size: 16px;
+            color: #c6ffc6;
+        }
+
+        .signin-btn {
+            width: 100%;
+            padding: 18px 0;
+            background: #25ff37;
+            border-radius: 35px;
+            text-align: center;
+            color: black;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 25px;
+            border: none;
+        }
+
+        .signup-text {
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .signup-text a {
+            color: #25ff37;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button type="button" class="back-btn" onclick="window.location.href='signup.html'">
+        <img src="back-btn.png" alt="Back" style="width: 20px; height: 20px;">
+    </button>
+
+    <h1>SIGN IN</h1>
+
+    <form id="loginForm">
+        <label>Email Address</label>
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Your email address" required>
+        </div>
+
+        <label>Password</label>
+        <div class="input-group">
+            <input type="password" id="password" placeholder="*********" required>
+            <img src="hide.png" class="eye-icon toggle-password" data-input="password">
+        </div>
+
+        <div class="remember-row">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember Password</label>
+        </div>
+
+        <button type="submit" class="signin-btn">Sign In</button>
+    </form>
+
+    <p class="signup-text">
+        Don't have an account? <a href="signup.html">Sign Up</a>
+    </p>
+
+    <script>
+        // Password toggle
+        document.querySelectorAll(".toggle-password").forEach(icon => {
+            icon.addEventListener("click", () => {
+                const inputId = icon.getAttribute("data-input");
+                const input = document.getElementById(inputId);
+
+                if (input.type === "password") {
+                    input.type = "text";
+                    icon.src = "see.png";
+                } else {
+                    input.type = "password";
+                    icon.src = "hide.png";
+                }
+            });
+        });
+
+        // Prefill email if "Remember Password" checked
+        window.addEventListener("load", () => {
+            const rememberedEmail = localStorage.getItem("rememberedEmail");
+            if (rememberedEmail) {
+                document.getElementById("email").value = rememberedEmail;
+                document.getElementById("remember").checked = true;
+            }
+        });
+
+        // Login form
+        document.getElementById("loginForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const remember = document.getElementById("remember").checked;
+
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+
+            const foundUser = users.find(u => u.email.toLowerCase() === email && u.password === password);
+
+            if (!foundUser) {
+                alert("Incorrect email or password!");
+                return;
+            }
+
+            const activeUser = {
+                email: foundUser.email,
+                name: foundUser.name || "User"
+            };
+            localStorage.setItem("gym_active_user", JSON.stringify(activeUser));
+
+            // Remember email if checkbox checked
+            if (remember) {
+                localStorage.setItem("rememberedEmail", email);
+            } else {
+                localStorage.removeItem("rememberedEmail");
+            }
+
+            // Redirect to homepage
+            window.location.href = "homepage.html";
+        });
+    </script>
+
+</body>
+</html>
